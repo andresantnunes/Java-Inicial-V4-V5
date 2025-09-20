@@ -1,6 +1,8 @@
 import java.util.Objects;
 import java.util.Scanner;
 
+import static java.lang.StringTemplate.STR;
+
 public class MainAula3Condicioes2 {
 
     public static void main(String[] args) {
@@ -64,7 +66,7 @@ public class MainAula3Condicioes2 {
             if(Objects.equals(texto2, "jump")){
                 continue;// para esse loop e continuar do próximo
             }
-            
+
             System.out.println("O texto2 é "+texto2);
             System.out.print("Escreva um texto (Sair para encerrar): ");
             texto2 = scanner.nextLine();
@@ -74,12 +76,29 @@ public class MainAula3Condicioes2 {
         System.out.print("Escreva um numero: ");
         int contador = scanner.nextInt();
         //   indice com valor inicial, validação que executa o for, passo ou incremento ou decremento
-        for (int indice = 0; indice >= contador; indice += 2){
-            System.out.println(indice);
-        }
+//        for (int indice = 0; indice >= contador; indice += 2){
+//            System.out.println(indice);
+//        }
+//
+//        for (int indice = contador; indice >= 0; indice--){
+//            System.out.println(indice);
+//        }
 
-        for (int indice = contador; indice >= 0; indice--){
-            System.out.println(indice);
-        }
+
+
+        String bloco = """
+                {
+                    "chave":"valor",
+                    "chave1":"valor1"
+                }
+                """;
+
+        String bloco2 = STR."""
+               String nova
+               Json: 
+               \{bloco}
+               """;
+
+        System.out.println(bloco2);
     }
 }
